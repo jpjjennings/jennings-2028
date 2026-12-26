@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$repo_dir"
+
+branch=$(git symbolic-ref --quiet --short HEAD) || {
+  echo "jennyup: unable to determine the current branch." >&2
+  exit 1
+}
+
+git add -A
+
+if ! git diff --cached --quiet; then
+  if [ "$#" -gt 0 ]; then
+    commit_message=$*
+  else
+    commit_message="Update website ($(date '+%Y-%m-%d %H:%M:%S'))"
+  fi
+  git commit -m "$commit_message"
+else
+  echo "jennyup: no local changes to commit."
+fi
+
+git push
