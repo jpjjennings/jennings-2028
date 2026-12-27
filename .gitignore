@@ -1,1 +1,4 @@
 /scripts/
+
+# macOS folder settings
+.DS_Store
