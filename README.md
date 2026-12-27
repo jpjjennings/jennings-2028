@@ -96,15 +96,50 @@ same way as the other sites on the server.
 - The Nginx settings are in `/etc/nginx/sites-available/jennings-2028.samm.ie`.
 - The HTTPS certificate renews automatically.
 
-After editing the site, update the live copy and check the result:
+### Going live
+
+The live site follows the `main` branch on GitHub. The server checks for new
+commits every 30 minutes and publishes them by itself, so to put a change
+live, commit it and push:
 
 ```bash
-cp -r /root/sites/jennings-2028/index.html /root/sites/jennings-2028/css /root/sites/jennings-2028/js /root/sites/jennings-2028/images /var/www/jennings-2028/
+git add -A
+git commit -m "Describe the change"
+git push
 ```
 
-No reload is needed for changes to the site's files. Styles and scripts are
-cached by browsers for up to one hour, so a hard refresh may be needed to see
-a change straight away.
+Wait up to 30 minutes, or run `jennysync` to check straight away, then
+refresh the page. Styles and scripts are cached by browsers for up to one
+hour, so a hard refresh may be needed to see a change straight away.
+
+Things to know:
+
+- Only what has been pushed to GitHub goes live. Edits made in this folder
+  that are not committed and pushed stay where they are.
+- Everything tracked in the repository is published except hidden files and
+  this README. Do not keep anything private in the repository.
+- When a file is removed from the repository, it is removed from the live
+  site. Anything else left in `/var/www/jennings-2028` by hand is also cleared
+  away at the next publish.
+- If this folder has commits of its own that have not been pushed, the live
+  site still follows GitHub and this folder is left alone until you pull.
+
+To check what the server has done, or to run a check straight away:
+
+```bash
+journalctl -u jennings-2028-deploy.service        # history of publishes
+systemctl list-timers | grep jennings             # when it next checks
+systemctl start jennings-2028-deploy.service      # check now (same as jennysync)
+jennysync                                        # check now and show the result
+```
+
+The script is `/usr/local/sbin/jennings-2028-deploy`, and the schedule is
+`/etc/systemd/system/jennings-2028-deploy.timer` with its
+`jennings-2028-deploy.service`. To stop automatic publishing:
+
+```bash
+systemctl disable --now jennings-2028-deploy.timer
+```
 
 ## Publishing elsewhere
 
