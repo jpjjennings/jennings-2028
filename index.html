@@ -128,11 +128,52 @@
           </article>
         </div>
 
-        <!-- To add a photo of the two of you, save it as images/couple.jpg and uncomment this:-->
-        <figure class="photo reveal">
-          <img src="images/couple.jpg" alt="Jimmy and Denise" width="1600" height="1000" loading="lazy">
-        </figure>
-        
+        <!-- Photos: shown small here; selecting one opens a larger copy in the lightbox at the foot of the page.
+             To add another photo, copy one of the <figure> blocks, change the image path, and update the "photo n of 4" count. -->
+        <div class="gallery">
+          <figure class="photo reveal" style="--delay:0ms">
+            <a class="photo__link" href="images/couple.jpg" data-photo-zoom aria-label="Photo 1 of 4: Jimmy and Denise, shown larger">
+              <img src="images/couple.jpg" alt="Jimmy and Denise" width="1080" height="1082" loading="lazy">
+              <span class="photo__expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>
+                </svg>
+              </span>
+            </a>
+          </figure>
+          <figure class="photo reveal" style="--delay:90ms">
+            <a class="photo__link" href="images/couple_2.jpg" data-photo-zoom aria-label="Photo 2 of 4: Jimmy and Denise, shown larger">
+              <img src="images/couple_2.jpg" alt="Jimmy and Denise" width="1080" height="1082" loading="lazy">
+              <span class="photo__expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>
+                </svg>
+              </span>
+            </a>
+          </figure>
+          <figure class="photo reveal" style="--delay:180ms">
+            <a class="photo__link" href="images/couple_3.jpg" data-photo-zoom aria-label="Photo 3 of 4: Jimmy and Denise, shown larger">
+              <img src="images/couple_3.jpg" alt="Jimmy and Denise" width="999" height="1000" loading="lazy">
+              <span class="photo__expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>
+                </svg>
+              </span>
+            </a>
+          </figure>
+          <figure class="photo reveal" style="--delay:270ms">
+            <a class="photo__link" href="images/couple_4.jpg" data-photo-zoom aria-label="Photo 4 of 4: Jimmy and Denise, shown larger">
+              <img src="images/couple_4.jpg" alt="Jimmy and Denise" width="994" height="1005" loading="lazy">
+              <span class="photo__expand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>
+                </svg>
+              </span>
+            </a>
+          </figure>
+          <p class="gallery__hint">Select a photo to see it larger</p>
+        </div>
+
       </div>
     </section>
 
@@ -376,6 +417,16 @@
       <a class="site-footer__top" href="#top">Back to top</a>
     </div>
   </footer>
+
+  <!-- Larger view of a photo, opened by selecting any photo on the page -->
+  <dialog class="lightbox" data-lightbox aria-label="Photo, larger view">
+    <img class="lightbox__image" data-lightbox-image alt="">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close photo">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </dialog>
 
   <script src="js/main.js"></script>
 </body>

@@ -189,6 +189,40 @@
     elements.forEach((el) => observer.observe(el));
   }
 
+  /* ── Photo lightbox ──
+     Each photo links to a larger copy. Without JavaScript the link simply
+     opens that copy on its own; with it, the copy opens in a dialog. */
+  function initLightbox() {
+    const dialog = $('[data-lightbox]');
+    const links = $$('[data-photo-zoom]');
+    if (!dialog || !links.length || typeof dialog.showModal !== 'function') return;
+
+    const image = $('[data-lightbox-image]', dialog);
+    const closeButton = $('[data-lightbox-close]', dialog);
+
+    links.forEach((link) => {
+      const thumb = $('img', link);
+      link.addEventListener('click', (event) => {
+        /* Let "open in new tab" and the like behave normally */
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        image.src = link.href;
+        image.alt = thumb ? thumb.alt : '';
+        dialog.showModal();
+      });
+    });
+
+    if (closeButton) {
+      closeButton.addEventListener('click', () => dialog.close());
+    }
+
+    /* Selecting the dimmed area around the photo closes it too.
+       (Escape is built into the dialog element.) */
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+
   /* ── Add to calendar (.ics file) ── */
   function initCalendar() {
     const button = $('[data-add-to-calendar]');
@@ -247,5 +281,6 @@
   initCountdown();
   initNavigation();
   initReveals();
+  initLightbox();
   initCalendar();
 })();

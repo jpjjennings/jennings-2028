@@ -56,12 +56,22 @@ The written date also appears in `index.html` in the page title, the
 description, the hero, "The day" section header and the footer. Update those to
 match.
 
-## Adding a photo
+## Adding or changing a photo
 
-1. Create an `images` folder next to `index.html` and save a photo as
-   `images/couple.jpg`.
-2. Open `index.html` and find the commented-out `<figure class="photo">` block
-   in "Our story". Remove the surrounding `<!--` and `-->`.
+1. Save the photo in the `images` folder (for example `images/couple_5.jpg`).
+2. In `index.html`, find the `<div class="gallery">` block in "Our story".
+   Copy one of the `<figure class="photo">` blocks inside it and change the
+   image path. Also set the `width` and `height` to the photo's real pixel
+   size, and update the "photo n of 4" count in each `aria-label`.
+
+Photos are shown small on the page, side by side (two per row on phones).
+Selecting one opens it larger in a lightbox; the lightbox is the
+`<dialog class="lightbox">` at the foot of `index.html` and needs no editing.
+Their size on the page is set by `.gallery` in `css/styles.css`; the row is
+`54rem` wide at most, shared between the photos, so the more photos you add
+the smaller each one becomes.
+
+Keep photos to about 100 KB or less so the page loads quickly on phones.
 
 ## Changing the look
 
@@ -89,14 +99,12 @@ same way as the other sites on the server.
 After editing the site, update the live copy and check the result:
 
 ```bash
-cp -r /root/sites/jennings-2028/index.html /root/sites/jennings-2028/css /root/sites/jennings-2028/js /var/www/jennings-2028/
+cp -r /root/sites/jennings-2028/index.html /root/sites/jennings-2028/css /root/sites/jennings-2028/js /root/sites/jennings-2028/images /var/www/jennings-2028/
 ```
 
 No reload is needed for changes to the site's files. Styles and scripts are
 cached by browsers for up to one hour, so a hard refresh may be needed to see
 a change straight away.
-
-If you add an `images` folder, add `images` to the list in the command above.
 
 ## Publishing elsewhere
 

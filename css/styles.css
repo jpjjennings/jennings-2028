@@ -601,16 +601,150 @@ section[id] {
   transform: translateX(4px);
 }
 
+/* Photos are shown small on the page and open larger in the lightbox below. */
+
 .photo {
-  max-width: 54rem;
+  max-width: 22rem;
   margin: 3rem auto 0;
+  text-align: center;
+}
+
+.photo__link {
+  position: relative;
+  display: block;
+  border-radius: var(--radius);
+  cursor: zoom-in;
 }
 
 .photo img {
+  display: block;
   width: 100%;
   height: auto;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s;
+}
+
+.photo__link:hover img,
+.photo__link:focus-visible img {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 44px -22px rgba(60, 45, 20, 0.5);
+}
+
+/* Small "expand" badge in the corner; appears when the photo is hovered or focused */
+.photo__expand {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--cream);
+  background: rgba(43, 37, 32, 0.72);
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.photo__link:hover .photo__expand,
+.photo__link:focus-visible .photo__expand {
+  opacity: 1;
+}
+
+/* Several photos side by side, each opening in the lightbox */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 54rem;
+  margin: 3rem auto 0;
+}
+
+.gallery .photo {
+  margin: 0;
+}
+
+.gallery__hint {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.photo__caption,
+.gallery__hint {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ── Lightbox ── */
+
+.lightbox {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.lightbox[open] {
+  animation: lightbox-in 0.3s var(--ease);
+}
+
+.lightbox::backdrop {
+  background: rgba(43, 37, 32, 0.88);
+  animation: lightbox-fade 0.3s var(--ease);
+}
+
+.lightbox__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 1400px);
+  max-height: 88vh;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+}
+
+/* Sits just outside the top corner of the photo so it never covers the couple */
+.lightbox__close {
+  position: absolute;
+  top: -0.75rem;
+  right: -0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background-color 0.25s;
+}
+
+.lightbox__close:hover {
+  background: var(--sand);
+  transform: scale(1.08);
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes lightbox-fade {
+  from {
+    background: rgba(43, 37, 32, 0);
+  }
 }
 
 /* The day */
@@ -999,6 +1133,11 @@ section[id] {
 
   .hero__actions .button {
     padding: 0.8rem 1.25rem;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
 }
 
